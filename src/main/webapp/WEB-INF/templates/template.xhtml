@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title><ui:insert name="title">Java Fleet Systems</ui:insert></title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+   
+<h:body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>🚀 Java Fleet Systems Consulting</h1>
+            <div class="subtitle">Java Web Aufbau - Tag 10: JSF JavaServer Faces</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Messages (FacesMessages) -->
+        <h:messages id="messages" 
+                    styleClass="messages"
+                    infoClass="message-info"
+                    errorClass="message-error"
+                    warnClass="message-warning"
+                    globalOnly="true"/>
+
+        <!-- Page Content -->
+        <ui:insert name="content">
+            <p>Default Content</p>
+        </ui:insert>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Java Fleet Systems Consulting</p>
+            <p>
+                <h:link outcome="index" value="Home"/> | 
+                <h:link outcome="product-list" value="Produkte verwalten"/> | 
+                <a href="https://www.java-developer.online" target="_blank">java-developer.online</a>
+            </p>
+            <p>Tutorial von Elyndra Valen, Senior Developer</p>
+        </div>
+    </footer>
+</h:body>
+</html>

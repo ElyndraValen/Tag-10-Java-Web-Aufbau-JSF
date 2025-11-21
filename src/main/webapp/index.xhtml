@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<ui:composition template="/WEB-INF/templates/template.xhtml">
+    
+    <ui:define name="title">
+        Home - Java Fleet JSF Demo
+    </ui:define>
+    
+    <ui:define name="content">
+        <h2>🎉 Willkommen zu Tag 10: JSF - JavaServer Faces!</h2>
+        
+        <div class="p-20" style="background-color: #2a2a2a; border-radius: 8px; margin-bottom: 20px;">
+            <h3>Was du hier siehst:</h3>
+            <p style="margin-bottom: 15px;">
+                Diese JSF-Anwendung demonstriert alle wichtigen Konzepte aus dem 
+                <strong style="color: #ff8c00;">Java Fleet Systems Consulting</strong> Kurs:
+            </p>
+            
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li>✅ <strong>Facelets</strong> - XHTML-basierte Views mit Template-System</li>
+                <li>✅ <strong>Managed Beans</strong> - CDI mit @ViewScoped und @RequestScoped</li>
+                <li>✅ <strong>Data Binding</strong> - Automatische Formular ↔ Bean Synchronisation</li>
+                <li>✅ <strong>Bean Validation</strong> - Deklarative Validierung mit Annotations</li>
+                <li>✅ <strong>JPA Integration</strong> - Datenbankzugriff via Entity Manager</li>
+                <li>✅ <strong>AJAX</strong> - Partial Page Updates ohne Reload</li>
+                <li>✅ <strong>Navigation</strong> - Outcome-basierte Navigation</li>
+                <li>✅ <strong>FacesMessages</strong> - User-Feedback System</li>
+            </ul>
+        </div>
+
+        <div class="p-20" style="background-color: #2a2a2a; border-radius: 8px; margin-bottom: 20px;">
+            <h3>🚀 Schnellstart:</h3>
+            <p style="margin-bottom: 15px;">
+                <h:link outcome="product-list" styleClass="button" value="Zur Produktverwaltung"/>
+            </p>
+            <p>
+                Dort kannst du:
+            </p>
+            <ul style="margin-left: 20px; margin-top: 10px; line-height: 2;">
+                <li>📋 Alle Produkte anzeigen (DataTable)</li>
+                <li>🔍 Produkte suchen (AJAX Live-Search)</li>
+                <li>➕ Neue Produkte erstellen (Create)</li>
+                <li>✏️ Bestehende Produkte bearbeiten (Update)</li>
+                <li>🗑️ Produkte löschen (Delete)</li>
+            </ul>
+        </div>
+
+        <div class="p-20" style="background-color: #2a2a2a; border-radius: 8px; margin-bottom: 20px;">
+            <h3>📚 Technologie-Stack:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Komponente</th>
+                        <th>Technologie</th>
+                        <th>Version</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Java</td>
+                        <td>OpenJDK</td>
+                        <td>21 LTS</td>
+                    </tr>
+                    <tr>
+                        <td>Jakarta EE</td>
+                        <td>Web Profile</td>
+                        <td>10.0</td>
+                    </tr>
+                    <tr>
+                        <td>JSF</td>
+                        <td>Jakarta Faces</td>
+                        <td>4.0</td>
+                    </tr>
+                    <tr>
+                        <td>CDI</td>
+                        <td>Contexts and Dependency Injection</td>
+                        <td>4.0</td>
+                    </tr>
+                    <tr>
+                        <td>JPA</td>
+                        <td>Jakarta Persistence</td>
+                        <td>3.1</td>
+                    </tr>
+                    <tr>
+                        <td>Bean Validation</td>
+                        <td>Jakarta Validation</td>
+                        <td>3.0</td>
+                    </tr>
+                    <tr>
+                        <td>Application Server</td>
+                        <td>Payara Server / GlassFish</td>
+                        <td>6.x / 7.x</td>
+                    </tr>
+                    <tr>
+                        <td>Database</td>
+                        <td>MariaDB</td>
+                        <td>11.6.2+</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="p-20" style="background-color: #0d0d0d; border: 2px solid #ff8c00; border-radius: 8px;">
+            <h3>💡 Pro-Tipp von Elyndra:</h3>
+            <p style="font-style: italic;">
+                "JSF ist nicht das 'coolste' Framework – aber es ist pragmatisch und produktiv. 
+                Für Enterprise-Anwendungen mit komplexen Formularen ist es unschlagbar. 
+                Weniger Code, weniger Bugs, mehr Zeit für Business-Logik!"
+            </p>
+            <p style="margin-top: 10px; color: #cccccc;">
+                — <strong style="color: #ff8c00;">Elyndra Valen</strong>, Senior Developer bei Java Fleet Systems Consulting
+            </p>
+        </div>
+        
+    </ui:define>
+    
+</ui:composition>
+</html>

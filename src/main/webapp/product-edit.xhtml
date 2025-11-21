@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<ui:composition template="/WEB-INF/templates/template.xhtml">
+    
+    <ui:define name="title">
+        #{productEditBean.pageTitle} - Java Fleet JSF Demo
+    </ui:define>
+    
+    <ui:define name="content">
+        <h2>#{productEditBean.pageTitle}</h2>
+        
+        <div style="margin-bottom: 20px;">
+            <h:link outcome="product-list" value="← Zurück zur Liste" styleClass="button button-secondary"/>
+        </div>
+        
+        <h:form>
+            <!-- Hidden ID Field (nur im Edit-Modus) -->
+            <h:inputHidden value="#{productEditBean.product.id}" 
+                          rendered="#{productEditBean.editMode}"/>
+            
+            <!-- Name Field -->
+            <div class="form-group">
+                <h:outputLabel value="Name *" for="name"/>
+                <h:inputText id="name" 
+                             value="#{productEditBean.product.name}"
+                             required="true"
+                             requiredMessage="Name ist erforderlich"
+                             validatorMessage="Name muss zwischen 3 und 100 Zeichen lang sein">
+                    <f:validateLength minimum="3" maximum="100"/>
+                </h:inputText>
+                <h:message for="name" errorClass="message-error"/>
+            </div>
+            
+            <!-- Description Field -->
+            <div class="form-group">
+                <h:outputLabel value="Beschreibung" for="description"/>
+                <h:inputTextarea id="description" 
+                                 value="#{productEditBean.product.description}"
+                                 rows="5"
+                                 validatorMessage="Beschreibung darf maximal 500 Zeichen lang sein">
+                    <f:validateLength maximum="500"/>
+                </h:inputTextarea>
+                <h:message for="description" errorClass="message-error"/>
+            </div>
+            
+            <!-- Price Field -->
+            <div class="form-group">
+                <h:outputLabel value="Preis (€) *" for="price"/>
+                <h:inputText id="price" 
+                             value="#{productEditBean.product.price}"
+                             required="true"
+                             requiredMessage="Preis ist erforderlich"
+                             converterMessage="Bitte geben Sie einen gültigen Preis ein"
+                             validatorMessage="Preis muss mindestens 0.01 sein">
+                    <f:convertNumber type="number" 
+                                   minFractionDigits="2" 
+                                   maxFractionDigits="2"/>
+                    <f:validateDoubleRange minimum="0.01"/>
+                </h:inputText>
+                <h:message for="price" errorClass="message-error"/>
+                <p style="font-size: 0.9em; color: #888; margin-top: 5px;">
+                    Format: 123.45 (Dezimaltrenner ist Punkt)
+                </p>
+            </div>
+            
+            <!-- Stock Field -->
+            <div class="form-group">
+                <h:outputLabel value="Lagerbestand *" for="stock"/>
+                <h:inputText id="stock" 
+                             value="#{productEditBean.product.stock}"
+                             required="true"
+                             requiredMessage="Lagerbestand ist erforderlich"
+                             converterMessage="Bitte geben Sie eine ganze Zahl ein"
+                             validatorMessage="Lagerbestand darf nicht negativ sein">
+                    <f:convertNumber integerOnly="true"/>
+                    <f:validateLongRange minimum="0"/>
+                </h:inputText>
+                <h:message for="stock" errorClass="message-error"/>
+            </div>
+            
+            <!-- Required Fields Note -->
+            <p style="color: #888; margin-bottom: 20px; font-size: 0.9em;">
+                * Pflichtfelder
+            </p>
+            
+            <!-- Action Buttons -->
+            <div style="display: flex; gap: 10px;">
+                <h:commandButton value="#{productEditBean.submitButtonLabel}"
+                               action="#{productEditBean.save}"
+                               styleClass="button"/>
+                
+                <h:commandButton value="Abbrechen"
+                               action="#{productEditBean.cancel}"
+                               immediate="true"
+                               styleClass="button button-secondary"/>
+            </div>
+        </h:form>
+        
+        <!-- Info Box -->
+        <div style="background-color: #2a2a2a; padding: 20px; border-radius: 8px; margin-top: 30px; border-left: 4px solid #ff8c00;">
+            <h3>ℹ️ Hinweise zur Validierung</h3>
+            <ul style="margin-left: 20px; margin-top: 10px; line-height: 2;">
+                <li><strong>Name:</strong> 3-100 Zeichen, Pflichtfeld</li>
+                <li><strong>Beschreibung:</strong> Maximal 500 Zeichen, optional</li>
+                <li><strong>Preis:</strong> Mindestens 0.01 €, Pflichtfeld, Dezimaltrenner ist Punkt</li>
+                <li><strong>Lagerbestand:</strong> Ganze Zahl ≥ 0, Pflichtfeld</li>
+            </ul>
+            
+            <h4 style="margin-top: 20px;">Was passiert hier?</h4>
+            <ol style="margin-left: 20px; margin-top: 10px; line-height: 2;">
+                <li><strong>Data Binding:</strong> Formular ↔ Bean-Properties automatisch synchronisiert</li>
+                <li><strong>Validation:</strong> Client- und Server-Validierung via Bean Validation</li>
+                <li><strong>Conversion:</strong> String → BigDecimal/Integer automatisch</li>
+                <li><strong>Error Handling:</strong> Fehlermeldungen direkt beim Feld</li>
+                <li><strong>Navigation:</strong> Bei Erfolg → Redirect zur Liste</li>
+            </ol>
+        </div>
+        
+    </ui:define>
+    
+</ui:composition>
+</html>

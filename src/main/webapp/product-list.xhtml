@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<ui:composition template="/WEB-INF/templates/template.xhtml">
+    
+    <ui:define name="title">
+        Produktliste - Java Fleet JSF Demo
+    </ui:define>
+    
+    <ui:define name="content">
+        <h2>📦 Produktverwaltung</h2>
+        
+        <h:form>
+            <!-- Search Bar mit AJAX -->
+            <div class="search-container">
+                <h3>🔍 Suche</h3>
+                <h:inputText id="searchInput" 
+                             value="#{productListBean.searchTerm}"
+                             placeholder="Produktname eingeben..."
+                             styleClass="search-input">
+                    <f:ajax event="keyup" 
+                            listener="#{productListBean.search}" 
+                            render="productTable resultCount"/>
+                </h:inputText>
+                <h:commandButton value="Suchen" 
+                                 action="#{productListBean.search}"
+                                 styleClass="button">
+                    <f:ajax execute="@form" render="productTable resultCount"/>
+                </h:commandButton>
+            </div>
+
+            <!-- Result Count -->
+            <h:panelGroup id="resultCount">
+                <p style="margin-bottom: 15px;">
+                    <strong style="color: #ff8c00;">
+                        #{productListBean.productCount} Produkt(e) gefunden
+                    </strong>
+                </p>
+            </h:panelGroup>
+
+            <!-- Add New Product Button -->
+            <div style="margin-bottom: 20px;">
+                <h:link outcome="product-edit" styleClass="button" value="➕ Neues Produkt erstellen"/>
+            </div>
+
+            <!-- Product Table -->
+            <h:panelGroup id="productTable">
+                <h:dataTable value="#{productListBean.products}" 
+                             var="product"
+                             rendered="#{not empty productListBean.products}"
+                             styleClass="product-table">
+                    
+                    <!-- ID Column -->
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        #{product.id}
+                    </h:column>
+                    
+                    <!-- Name Column -->
+                    <h:column>
+                        <f:facet name="header">Name</f:facet>
+                        <strong style="color: #ff8c00;">#{product.name}</strong>
+                    </h:column>
+                    
+                    <!-- Description Column -->
+                    <h:column>
+                        <f:facet name="header">Beschreibung</f:facet>
+                        <h:outputText value="#{product.description}" 
+                                      rendered="#{not empty product.description}"/>
+                        <span style="color: #888;" rendered="#{empty product.description}">
+                            (keine Beschreibung)
+                        </span>
+                    </h:column>
+                    
+                    <!-- Price Column -->
+                    <h:column>
+                        <f:facet name="header">Preis</f:facet>
+                        <h:outputText value="#{product.price}">
+                            <f:convertNumber type="currency" 
+                                           currencySymbol="€" 
+                                           minFractionDigits="2" 
+                                           maxFractionDigits="2"/>
+                        </h:outputText>
+                    </h:column>
+                    
+                    <!-- Stock Column -->
+                    <h:column>
+                        <f:facet name="header">Lagerbestand</f:facet>
+                        <span style="color: #{product.stock > 10 ? '#4caf50' : product.stock > 0 ? '#ff9800' : '#f44336'}">
+                            #{product.stock} Stück
+                        </span>
+                    </h:column>
+                    
+                    <!-- Actions Column -->
+                    <h:column>
+                        <f:facet name="header">Aktionen</f:facet>
+                        <div class="action-buttons">
+                            <h:link outcome="product-edit" styleClass="button" value="✏️ Bearbeiten">
+                                <f:param name="id" value="#{product.id}"/>
+                            </h:link>
+                            <h:commandButton value="🗑️ Löschen" 
+                                           action="#{productListBean.delete(product.id)}"
+                                           styleClass="button button-danger"
+                                           onclick="return confirm('Produkt #{product.name} wirklich löschen?');">
+                                <f:ajax execute="@this" render="productTable resultCount messages"/>
+                            </h:commandButton>
+                        </div>
+                    </h:column>
+                    
+                </h:dataTable>
+
+                <!-- Empty State -->
+                <div rendered="#{empty productListBean.products}" 
+                     style="background-color: #2a2a2a; padding: 40px; text-align: center; border-radius: 8px;">
+                    <h3>📭 Keine Produkte gefunden</h3>
+                    <p style="margin-top: 10px; color: #cccccc;">
+                        Es gibt noch keine Produkte in der Datenbank.
+                    </p>
+                    <h:link outcome="product-edit" 
+                            styleClass="button" 
+                            value="Erstes Produkt erstellen"
+                            style="margin-top: 20px; display: inline-block;"/>
+                </div>
+            </h:panelGroup>
+        </h:form>
+        
+    </ui:define>
+    
+</ui:composition>
+</html>
